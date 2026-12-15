@@ -1,8 +1,8 @@
 ## Core Features
-- [ x ] Line of peasants that marches forward
-- [ x ] "Bonk" button kills front of line, adds one to the back
-- [ x ] Money on "perfect" vs "good" hits
-- [ x ] Pause
+- [ ] Line of peasants that marches forward
+- [ ] "Bonk" button kills front of line, adds one to the back
+- [ ] Money on "perfect" vs "good" hits
+- [ ] Pause
 - [ ] Shop
 - [ ] Save Game
 - [ ] Different weapons, different properties
