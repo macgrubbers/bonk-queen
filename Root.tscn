@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://b2afyn4rp6eua"]
+[gd_scene load_steps=14 format=3 uid="uid://b2afyn4rp6eua"]
 
 [ext_resource type="Script" uid="uid://dorng5auejs14" path="res://root.gd" id="1_170dk"]
 [ext_resource type="Texture2D" uid="uid://dlwn22qho8u7m" path="res://assets/Materials_Stylized_BricksPlaster/JPEG/Stylized_Rounded_Bricks_02/Stylized_Rounded_Bricks_02_basecolor.jpg" id="1_gxo8o"]
@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://dlfncjfevnnlq" path="res://assets/BonkWaltz.wav" id="3_cwqeq"]
 [ext_resource type="Script" uid="uid://bqp5rhqopd3x2" path="res://pause.gd" id="3_g0d6c"]
 [ext_resource type="Script" uid="uid://0usfg4yfdkm" path="res://audio_stream_player.gd" id="5_3ipfy"]
+[ext_resource type="Script" uid="uid://ca038dk3tgqfb" path="res://fever_meter.gd" id="5_f5i44"]
 
 [sub_resource type="Environment" id="Environment_ic2kv"]
 
@@ -16,6 +17,14 @@ size = Vector3(3, 0.1, 10)
 albedo_color = Color(0.7963379, 0.79633814, 0, 1)
 albedo_texture = ExtResource("1_gxo8o")
 uv1_scale = Vector3(10, 10, 10)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0d6c"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f5i44"]
+bg_color = Color(0.63087976, 0.00029436767, 0.63087535, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f5i44"]
+size = Vector3(9.225952, 0.35491943, 5.614746)
 
 [node name="Node3D" type="Node3D"]
 script = ExtResource("1_170dk")
@@ -58,14 +67,14 @@ script = ExtResource("3_g0d6c")
 
 [node name="Shop" type="Button" parent="CanvasLayer/Control"]
 layout_mode = 0
-offset_left = 48.0
-offset_top = 28.0
-offset_right = 141.0
-offset_bottom = 85.0
+offset_left = 412.0
+offset_top = 17.0
+offset_right = 505.0
+offset_bottom = 74.0
 theme_override_font_sizes/font_size = 35
 text = "Shop"
 
-[node name="Judge" type="Button" parent="CanvasLayer/Control"]
+[node name="BonkButton" type="Button" parent="CanvasLayer/Control"]
 layout_mode = 0
 offset_left = 512.0
 offset_top = 486.0
@@ -77,23 +86,49 @@ script = ExtResource("3_3ipfy")
 
 [node name="Score" type="Label" parent="CanvasLayer/Control"]
 layout_mode = 0
-offset_left = 778.0
-offset_top = 67.0
-offset_right = 824.0
-offset_bottom = 122.0
+offset_left = 531.0
+offset_top = 14.0
+offset_right = 577.0
+offset_bottom = 69.0
 theme_override_font_sizes/font_size = 40
 text = "$0"
 
 [node name="Combo" type="Label" parent="CanvasLayer/Control"]
 layout_mode = 0
-offset_left = 874.0
-offset_top = 192.0
-offset_right = 930.0
-offset_bottom = 261.0
+offset_left = 1018.0
+offset_top = 104.0
+offset_right = 1074.0
+offset_bottom = 173.0
 theme_override_font_sizes/font_size = 50
 text = "x0"
+
+[node name="FeverMeter" type="ProgressBar" parent="CanvasLayer/Control"]
+layout_mode = 0
+offset_left = 1028.0
+offset_top = 186.0
+offset_right = 1068.0
+offset_bottom = 519.0
+theme_override_styles/background = SubResource("StyleBoxFlat_g0d6c")
+theme_override_styles/fill = SubResource("StyleBoxFlat_f5i44")
+fill_mode = 3
+script = ExtResource("5_f5i44")
+
+[node name="FeverButton" type="Button" parent="CanvasLayer/Control/FeverMeter"]
+layout_mode = 0
+offset_left = -7.0
+offset_top = 343.0
+offset_right = 53.0
+offset_bottom = 393.0
+text = "FEVER"
 
 [node name="Conductor" type="AudioStreamPlayer" parent="CanvasLayer"]
 stream = ExtResource("3_cwqeq")
 autoplay = true
 script = ExtResource("5_3ipfy")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31817627, -0.32254028, -2.307373)
+shape = SubResource("BoxShape3D_f5i44")

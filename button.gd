@@ -4,6 +4,7 @@ extends Button
 @onready var conductor = $"../../Conductor"
 @onready var score_label = $"../Score"
 @onready var combo_label = $"../Combo"
+@onready var fever_meter = $"../FeverMeter"
 
 var score := 0
 var combo:int = 0
@@ -36,6 +37,8 @@ func _on_pressed():
 		combo = 0
 		score += 10
 		last_hit_beat = beat
+	
+	fever_meter.add_fever(1, combo)
 	
 	score_label.text = "$" + str(score)
 	combo_label.text = "x" + str(combo)

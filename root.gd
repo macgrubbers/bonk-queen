@@ -62,5 +62,7 @@ func whack():
 	var peasant = line.pop_front()
 	peasant.skeleton.active = true
 	peasant.skeleton.physical_bones_start_simulation()
+	var random_dir = randf_range(50,100) * [1, -1].pick_random()
+	peasant.skeleton_head.apply_impulse(Vector3(random_dir,30,0))
 	add_to_line()
 	
