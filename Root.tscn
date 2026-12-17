@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://b2afyn4rp6eua"]
+[gd_scene format=3 uid="uid://b2afyn4rp6eua"]
 
 [ext_resource type="Script" uid="uid://dorng5auejs14" path="res://root.gd" id="1_170dk"]
 [ext_resource type="Texture2D" uid="uid://dlwn22qho8u7m" path="res://assets/Materials_Stylized_BricksPlaster/JPEG/Stylized_Rounded_Bricks_02/Stylized_Rounded_Bricks_02_basecolor.jpg" id="1_gxo8o"]
@@ -26,35 +26,35 @@ bg_color = Color(0.63087976, 0.00029436767, 0.63087535, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_f5i44"]
 size = Vector3(9.225952, 0.35491943, 5.614746)
 
-[node name="Node3D" type="Node3D"]
+[node name="Node3D" type="Node3D" unique_id=1285650285]
 script = ExtResource("1_170dk")
 
-[node name="Start" type="Node3D" parent="."]
+[node name="Start" type="Node3D" parent="." unique_id=1827205402]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19972062, -4.3440075)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1276224987]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 12.461011, 0)
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1529996759]
 transform = Transform3D(0.35735747, -0.1497905, 0.9218777, 0, 0.98705524, 0.1603808, -0.9339677, -0.05731328, 0.35273156, 3.0388882, 1.5915992, -0.03040862)
 fov = 85.0
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=272689287]
 environment = SubResource("Environment_ic2kv")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2067563900]
 mesh = SubResource("BoxMesh_ic2kv")
 surface_material_override/0 = SubResource("StandardMaterial3D_24d08")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1930419132]
 
-[node name="Control" type="Control" parent="CanvasLayer"]
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1604865477]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="Pause" type="Button" parent="CanvasLayer/Control"]
+[node name="Pause" type="Button" parent="CanvasLayer/Control" unique_id=2127341538]
 process_mode = 3
 layout_mode = 0
 offset_left = 1079.0
@@ -65,7 +65,7 @@ theme_override_font_sizes/font_size = 35
 text = "||"
 script = ExtResource("3_g0d6c")
 
-[node name="Shop" type="Button" parent="CanvasLayer/Control"]
+[node name="Shop" type="Button" parent="CanvasLayer/Control" unique_id=1102446464]
 layout_mode = 0
 offset_left = 394.0
 offset_top = 19.0
@@ -74,7 +74,7 @@ offset_bottom = 76.0
 theme_override_font_sizes/font_size = 35
 text = "Shop"
 
-[node name="BonkButton" type="Button" parent="CanvasLayer/Control"]
+[node name="BonkButton" type="Button" parent="CanvasLayer/Control" unique_id=746091252]
 layout_mode = 0
 offset_left = 512.0
 offset_top = 486.0
@@ -84,7 +84,7 @@ theme_override_font_sizes/font_size = 40
 text = "BONK"
 script = ExtResource("3_3ipfy")
 
-[node name="Score" type="Label" parent="CanvasLayer/Control"]
+[node name="Score" type="Label" parent="CanvasLayer/Control" unique_id=1122275006]
 layout_mode = 0
 offset_left = 531.0
 offset_top = 14.0
@@ -93,7 +93,7 @@ offset_bottom = 69.0
 theme_override_font_sizes/font_size = 40
 text = "$0"
 
-[node name="Combo" type="Label" parent="CanvasLayer/Control"]
+[node name="Combo" type="Label" parent="CanvasLayer/Control" unique_id=616542310]
 layout_mode = 0
 offset_left = 1018.0
 offset_top = 104.0
@@ -102,7 +102,7 @@ offset_bottom = 173.0
 theme_override_font_sizes/font_size = 50
 text = "x0"
 
-[node name="FeverMeter" type="ProgressBar" parent="CanvasLayer/Control"]
+[node name="FeverMeter" type="ProgressBar" parent="CanvasLayer/Control" unique_id=1973310386]
 layout_mode = 0
 offset_left = 1028.0
 offset_top = 186.0
@@ -113,7 +113,7 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_f5i44")
 fill_mode = 3
 script = ExtResource("5_f5i44")
 
-[node name="FeverButton" type="Button" parent="CanvasLayer/Control/FeverMeter"]
+[node name="FeverButton" type="Button" parent="CanvasLayer/Control/FeverMeter" unique_id=584392403]
 layout_mode = 0
 offset_left = -7.0
 offset_top = 343.0
@@ -121,14 +121,14 @@ offset_right = 53.0
 offset_bottom = 393.0
 text = "FEVER"
 
-[node name="Conductor" type="AudioStreamPlayer" parent="CanvasLayer"]
+[node name="Conductor" type="AudioStreamPlayer" parent="CanvasLayer" unique_id=1599823806]
 stream = ExtResource("3_cwqeq")
 autoplay = true
 script = ExtResource("5_3ipfy")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="."]
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=774616728]
 collision_mask = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=458399109]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31817627, -0.32254028, -2.307373)
 shape = SubResource("BoxShape3D_f5i44")
